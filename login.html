@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpenClaw Dashboard - Вход</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/themes.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="light-theme">
+    <div class="login-container">
+        <div class="login-card">
+            <div class="login-header">
+                <div class="logo">
+                    <i class="fas fa-paw"></i>
+                    <h1>OpenClaw</h1>
+                </div>
+                <p class="subtitle">Персональный дашборд управления</p>
+            </div>
+
+            <div class="login-form">
+                <div class="form-group">
+                    <label for="password">
+                        <i class="fas fa-lock"></i> Пароль
+                    </label>
+                    <div class="password-input">
+                        <input type="password" id="password" placeholder="Введите пароль" autocomplete="current-password">
+                        <button type="button" class="toggle-password" id="togglePassword">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                    <div class="password-hint">
+                        <i class="fas fa-info-circle"></i>
+                        Пароль по умолчанию: <code>123</code>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" id="loginBtn" class="btn btn-primary">
+                        <i class="fas fa-sign-in-alt"></i> Войти
+                    </button>
+                </div>
+
+                <div class="login-footer">
+                    <p class="version">OpenClaw Dashboard v1.0</p>
+                    <p class="security-note">
+                        <i class="fas fa-shield-alt"></i>
+                        Данные хранятся локально в вашем браузере
+                    </p>
+                </div>
+            </div>
+
+            <div class="login-features">
+                <div class="feature">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <h3>Мониторинг</h3>
+                    <p>Статус системы в реальном времени</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-cogs"></i>
+                    <h3>Управление</h3>
+                    <p>Контроль над вашим OpenClaw</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>Аналитика</h3>
+                    <p>Статистика и метрики</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="login-background">
+            <div class="bg-shape shape-1"></div>
+            <div class="bg-shape shape-2"></div>
+            <div class="bg-shape shape-3"></div>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+</body>
+</html>

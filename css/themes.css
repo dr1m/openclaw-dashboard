@@ -1,0 +1,159 @@
+/* Тема: Светлая (по умолчанию) */
+:root {
+    /* Основные цвета */
+    --primary-color: #667eea;
+    --primary-light: rgba(102, 126, 234, 0.1);
+    --secondary-color: #764ba2;
+    --success-color: #10b981;
+    --warning-color: #f59e0b;
+    --danger-color: #ef4444;
+    --info-color: #3b82f6;
+    
+    /* Градиенты */
+    --gradient-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --gradient-bg: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    
+    /* Фоны */
+    --body-bg: #f8fafc;
+    --card-bg: #ffffff;
+    --input-bg: #ffffff;
+    --feature-bg: #f1f5f9;
+    --info-bg: #f0f9ff;
+    --code-bg: #e2e8f0;
+    
+    /* Текст */
+    --text-primary: #1e293b;
+    --text-secondary: #64748b;
+    --text-tertiary: #94a3b8;
+    --info-text: #0369a1;
+    --info-icon: #0ea5e9;
+    
+    /* Границы */
+    --border-color: #e2e8f0;
+    
+    /* Тени */
+    --card-shadow: 0 20px 40px rgba(102, 126, 234, 0.1),
+                   0 10px 20px rgba(102, 126, 234, 0.05);
+    --btn-hover-shadow: 0 10px 25px rgba(102, 126, 234, 0.2);
+}
+
+/* Класс светлой темы (по умолчанию) */
+.light-theme {
+    background-color: var(--body-bg);
+    color: var(--text-primary);
+}
+
+/* Тёмная тема (на будущее) */
+.dark-theme {
+    --body-bg: #0f172a;
+    --card-bg: #1e293b;
+    --input-bg: #334155;
+    --feature-bg: #1e293b;
+    --info-bg: #1e3a8a;
+    --code-bg: #475569;
+    
+    --text-primary: #f1f5f9;
+    --text-secondary: #cbd5e1;
+    --text-tertiary: #94a3b8;
+    --info-text: #38bdf8;
+    --info-icon: #0ea5e9;
+    
+    --border-color: #334155;
+    
+    --card-shadow: 0 20px 40px rgba(0, 0, 0, 0.3),
+                   0 10px 20px rgba(0, 0, 0, 0.2);
+    --btn-hover-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+}
+
+/* Анимации */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.7;
+    }
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(-100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* Применение анимаций */
+.login-card {
+    animation: fadeIn 0.6s ease-out;
+}
+
+.feature {
+    animation: fadeIn 0.6s ease-out;
+}
+
+.feature:nth-child(1) { animation-delay: 0.1s; }
+.feature:nth-child(2) { animation-delay: 0.2s; }
+.feature:nth-child(3) { animation-delay: 0.3s; }
+
+/* Индикатор загрузки */
+.loading {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid var(--border-color);
+    border-top-color: var(--primary-color);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Уведомления */
+.notification {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 16px 24px;
+    border-radius: 12px;
+    background: var(--card-bg);
+    border-left: 4px solid var(--primary-color);
+    box-shadow: var(--card-shadow);
+    animation: slideIn 0.3s ease-out;
+    z-index: 1000;
+    max-width: 400px;
+}
+
+.notification.success {
+    border-left-color: var(--success-color);
+}
+
+.notification.error {
+    border-left-color: var(--danger-color);
+}
+
+.notification.warning {
+    border-left-color: var(--warning-color);
+}
+
+.notification.hide {
+    animation: slideIn 0.3s ease-out reverse;
+}
